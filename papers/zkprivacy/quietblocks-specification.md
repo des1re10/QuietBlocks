@@ -650,6 +650,14 @@ requirements fit the wallet model, one exact stateful profile from
 [NIST SP 800-208](https://csrc.nist.gov/pubs/sp/800/208/final). No TzEL code may
 be reused without compatible permission and documented legal review.
 
+[LeanSig](https://eprint.iacr.org/2025/1332) specifies an XMSS-family profile
+for Ethereum validator votes. The [leanVM benchmarks](https://github.com/leanEthereum/leanVM/blob/ce9e30424a0b2911817d3233c0ac7b3e513d91f5/README.md#benchmarks)
+measure batch verification for the custom leanXMSS and leanSPHINCS profiles.
+Their proof workload is signature aggregation. The planned T305 workload is a
+single complete private payment on a constrained client, with the exact FIPS
+205 stateless profiles and zero-knowledge constraints for private payment
+data. Paper 1 compares the workloads and records wallet-state costs.
+
 Both FIPS 205 profiles are category 5; their signature encodings contain
 49,856 and 29,792 bytes respectively. These are witness-size inputs, not
 measurements of proving time or public proof size. T202/T305 MUST compare
@@ -794,10 +802,23 @@ under the stated assumptions; the decision concerns which guarantee still
 holds after a named assumption fails. A candidate is selected only after its
 concrete binding risk is compared with its actual privacy gain, including
 recipient ciphertexts that remain archived. The choice of a supply-check
-mechanism also remains open. For example,
-[Zcash ZIP 209](https://zips.z.cash/zip-0209) checks transfers across pool
-boundaries; value fabricated and retained within one private pool need not
-cross such a boundary.
+mechanism also remains open.
+
+**Prior work for R4.11.** Taylor Hornby found a soundness flaw in Zcash's
+Orchard circuit. The [ZODL disclosure](https://zodl.com/orchard-vulnerability-successfully-remediated)
+reports no evidence of exploitation. Zcash's
+[NU6.3 upgrade](https://zips.z.cash/zip-0258) introduced a new shielded pool,
+Ironwood. Holders can migrate from Orchard to Ironwood through the turnstile,
+which enforces the [ZIP 209 pool balance checks](https://zips.z.cash/zip-0209)
+alongside the
+[ZIP 2006 restrictions](https://zips.z.cash/zip-2006). Orchard can accept no new
+value and holders can still rebalance notes at the same expanded receiver.
+The checks cap total outflows at the value the pool received. Net outflows are
+visible on the ledger, and amount and timing can help link migrations.
+[ZIP 318](https://zips.z.cash/zip-0318) specifies mitigations for that leakage.
+A pool balance check alone cannot establish which hidden notes are genuine
+or whether excess value was ever created within the pool. T504 must evaluate
+any comparable mechanism against R1.2 under the stated failure model.
 
 T103/T104 MUST admit both hash-based and lattice-based candidates under this
 same interface and security target. Construction-specific obligations apply
@@ -2014,6 +2035,9 @@ values and required the wallet check before a note is credited. Limited the
 offered move of a mismatched note to unspent notes whose bound keys the wallet
 controls, and framed the Section 4.4 decision by the guarantee that survives a
 named assumption failure.
+
+Added Ethereum's leanSig and leanVM as authorisation prior art and Ironwood
+as a supply-integrity case for R4.11.
 
 ## Unreleased — 2026-11-18
 

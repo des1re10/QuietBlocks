@@ -3,12 +3,12 @@
 **Status:** Recorded research direction; named owner and reviewer signatures
 required before implementation; not a protocol, security, licensing, or release
 approval<br>
-**Decision revision:** 1.2-research<br>
-**Decision date:** 2026-11-18<br>
+**Decision revision:** 1.3-research<br>
+**Decision date:** 2026-11-28<br>
 **Applies to:** T006, T103, T104, T202, T203, T301–T305, T401–T402,
 and Paper 1 (0.4.0-research-protocol)<br>
 **Prior-art evidence cut-off:** 2026-07-23; scoped NIST profile update
-2026-09-05, not a refreshed full novelty or source-licence review<br>
+2026-09-05 and Lean Ethereum addition 2026-11-28<br>
 **Accountable owner:** Unassigned<br>
 **Independent reviewer:** Unassigned<br>
 **Approval status:** PENDING
@@ -25,6 +25,10 @@ spend authorisation verified inside a recursive STARK, delegated proving,
 viewing capabilities, and proof-bearing private transfers. Published Lattice
 RingCT, MatRiCT, MatRiCT+, Gao et al., and LACT+ also cover major post-quantum
 confidential-transaction, balance, anonymity, and aggregation subproblems.
+
+The 2026-11-28 source check adds Lean Ethereum as an authorisation comparator
+in the evidence snapshot below. Paper 1 distinguishes its signature
+aggregation workload from the full private-payment experiment.
 
 The recorded path is therefore:
 
@@ -50,7 +54,7 @@ that may proceed to implementation.
 
 ## Evidence snapshot
 
-| Work | Publication or artifact status at the cut-off | Material result | Boundary for Quantum |
+| Work | Publication or artifact status | Material result | Boundary for Quantum |
 |---|---|---|---|
 | Lattice RingCT v2.0 | ACISP 2019 publication | Post-quantum MIMO RingCT, refined balance/anonymity models; estimated 2-in/2-out signatures around 5.1 MB for ring size 1 and 8 MB for ring size 5 | Rules out a generic MIMO post-quantum RingCT claim; no implementation result |
 | MatRiCT | ACM CCS 2019 publication and implementation | At anonymity 1/10, reported 2-in/2-out proof 110 KB, generation 375 ms, verification 23 ms at 3 GHz | Supplies a concrete lattice RingCT baseline and reusable security definitions |
@@ -58,6 +62,7 @@ that may proceed to implementation.
 | Gao et al. | PKC 2025 publication and Go prototype | Removes corrector values and binary-proof work; reports reductions against MatRiCT and MatRiCT+ | Rules out presenting a new lattice balance or ring-signature optimisation without a direct construction and comparison |
 | LACT+ | Peer-reviewed open-access journal article, 2023, with public C implementation referenced by the paper | Aggregable lattice confidential transactions with many inputs/outputs at logarithmic cost and 5.7 KB confidential coin records | Supplies an aggregation and confidential-value comparator; it does not provide Quantum's full sender/recipient/network privacy model |
 | TzEL | Public whitepaper, public source repository, and experimental Tezos testnet; explicitly not production-safe or audited | Full note/nullifier/ML-KEM/WOTS-like-in-STARK transaction path. The repository reports about 289–301 KiB recursive proofs, 32–34 ms verification, and, for a two-input transfer, 5.235 s proving with 16.66 GiB peak RSS on AWS c8g.16xlarge | Closest architectural baseline. It removes generic full-stack novelty but leaves direct-L1 size, constrained-client proving, standardised authorisation, independent reproduction, and GHOSTDAG integration open |
+| Lean Ethereum | Publications and source benchmarks checked 2026-11-28 | XMSS-family validator signatures and leanVM batch aggregation of custom leanXMSS and leanSPHINCS profiles | Author-reported signature workload. Paper 1 evaluates a complete private payment on a constrained client, using exact FIPS 205 profiles in the stateless arms |
 
 Numbers above are contextual values reported by their respective authors. They
 were produced on different hardware, workloads, security profiles, and protocol
@@ -143,6 +148,13 @@ the implementation tasks.
 
 ## Sources
 
+- Drake, Khovratovich, Kudinov and Wagner,
+  [Hash-Based Multi-Signatures for Post-Quantum Ethereum](https://eprint.iacr.org/2025/055)
+  and [Technical Note: LeanSig for Post-Quantum Ethereum](https://eprint.iacr.org/2025/1332),
+  2025.
+- Lean Ethereum contributors,
+  [leanVM aggregation benchmarks](https://github.com/leanEthereum/leanVM/blob/ce9e30424a0b2911817d3233c0ac7b3e513d91f5/README.md#benchmarks),
+  consulted 2026-11-28.
 - TzEL contributors,
   [TzEL whitepaper](https://tzel.tezos.com/whitepaper.pdf), 2026.
 - Trilitech,
@@ -171,6 +183,10 @@ the implementation tasks.
   Standard](https://csrc.nist.gov/pubs/fips/205/final), 2024.
 
 ## Revision record
+
+### 1.3-research — 2026-11-28
+
+Recorded Lean Ethereum as prior work for the signature comparison.
 
 ### 1.2-research — 2026-11-18
 

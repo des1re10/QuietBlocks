@@ -2,7 +2,7 @@
 title: "Stateless Versus Stateful Hash-Based Authorisation Inside a Private-Transaction STARK"
 subtitle: "QuietBlocks — unreleased clarifications to the Quantum 2-input/2-output protocol"
 author: "Phexora AI · [phexora.ai](https://phexora.ai)"
-date: "2026-11-18"
+date: "2026-11-28"
 version: "0.4.0-research-protocol"
 status: "Research protocol — no implementation, benchmark result, security proof, or feasibility claim"
 license: "CC0-1.0; see repository LICENSE"
@@ -46,7 +46,7 @@ The display-name change does not change the transaction relation, comparison
 arms, protocol identifiers, pre-registration or evidence requirements.
 
 This is a **research protocol**, not a result paper. This working copy contains
-unreleased clarifications dated 2026-11-18 to the
+unreleased clarifications through 2026-11-28 to the
 <code>0.4.0-research-protocol</code> baseline. Campaigns must pin exact source
 hashes; this update is not an approved pre-registration. The status remains:
 
@@ -166,6 +166,11 @@ InstantOMR [INSTANTOMR] and checked the FIPS 203/205 parameter distinctions.
 This supplements the July novelty screen; it is not a new exhaustive search
 or a change to the T305 adopt/adapt/replicate decision.
 
+A targeted source check on 28 November 2026 added Ethereum's hash-based
+authorisation work [ETH-HASHMULTI] [LEANSIG] [LEANVM] and the Ironwood
+supply-integrity case [IRONWOOD]. The July novelty screen remains the scope
+for the original evidence snapshot.
+
 ## 3.2 Work that already addresses adjacent problems
 
 | Prior work | What it establishes or investigates | Why this paper must not repeat its claim |
@@ -177,6 +182,7 @@ or a change to the T305 adopt/adapt/replicate decision.
 | LACT+ [LACTPLUS] | Aggregable lattice confidential transactions, many-input/many-output scaling, and a public implementation referenced by the paper | A lattice confidential-value or aggregation claim requires comparison; LACT+ does not itself supply Quantum's complete sender, recipient, network, or note-delivery privacy model |
 | ZK-STARK [STARK], DEEP-FRI [DEEPFRI], and later zero-knowledge analysis [STARKZK] | Transparent proof foundations, proximity testing, and explicit zero-knowledge treatment | Selecting the STARK family does not itself constitute novelty or prove that the Quantum profile is sound or zero knowledge |
 | Khaburzaniya et al. [HASHAGG] | STARK-based aggregation and thresholdisation of hash-based signatures with concrete experiments | “Hash signatures can be put behind a STARK” is already established in another relation and parameter regime |
+| Ethereum hash-based multisignatures and leanSig [ETH-HASHMULTI] [LEANSIG], leanVM [LEANVM] | XMSS-family signatures for validator votes and author-reported aggregation benchmarks for leanXMSS and leanSPHINCS | Establishes a public precedent for measuring in-proof stateful and stateless hash-based signature checks. See the workload distinction below |
 | Sphinx-in-the-Head [SPHINXHEAD] | Modifies a SPHINCS+-style credential to make its verification practical in a different zero-knowledge group-signature setting | Its redesign reinforces that exact standard SLH-DSA verification is a real measurement gate; results for a custom credential cannot be reused as Quantum evidence |
 | Post-Quantum Privacy Pass [PQPP] | A STARK-friendly post-quantum credential design with concrete token trade-offs | General-purpose post-quantum proofs of authorisation are not unique to Quantum |
 | GeT a CAKE [KEMANON] | Uses KEM anonymity and fuzziness in black-box KEM-to-PAKE transformations and analyses Kyber for those properties | Ordinary KEM confidentiality and ML-KEM standardisation alone cannot support a receiver-anonymity claim |
@@ -184,6 +190,16 @@ or a change to the T305 adopt/adapt/replicate decision.
 | SophOMR [SOPHOMR] and InstantOMR [INSTANTOMR] | Homomorphic retrieval improvements in throughput, latency and parallelism | Provider work, malicious-provider completeness, exact PQ parameters and integration costs remain separate gates; latency reduction is not equivalent to less total CPU work |
 | Dandelion++ [DANDELION] and later P2P-anonymity analysis [P2PANON] | Transaction-origin routing and attacks/limits in cryptocurrency P2P networks | A generic transaction-origin anonymity paper would duplicate a mature line of work |
 | PHANTOM/GHOSTDAG [GHOSTDAG] | A blockDAG ordering protocol and security analysis | GHOSTDAG selection alone does not solve Quantum's nullifier, anchor, reward, and private-state semantics |
+
+The leanVM examples use custom leanXMSS and leanSPHINCS profiles, with
+batches of 1,400 and 500 signatures respectively on an M4 Max MacBook Pro.
+They use different proof settings and measure succinct aggregation of
+signature checks. T305 measures one end-to-end private payment with two
+inputs and two outputs, including local proving on a constrained client and
+the costs of wallet state and recovery. The payment proof must hide the input
+notes, recipients and amounts while enforcing membership and balance. For
+the stateless arms, the test uses the exact FIPS 205 profiles. The published
+leanVM timings alone cannot predict this workload or rank the T305 arms.
 
 ## 3.3 Closest-work delta: TzEL
 
@@ -210,6 +226,11 @@ These figures are context, not a head-to-head result: the hardware, proof
 system, transaction shape, security parameters, and deployment model differ.
 The TzEL metrics must be reproduced or clearly labelled author-reported in any
 comparison.
+
+For a reproduction using TzEL's own benchmark, request the exact revision,
+workload, environment and permission for the intended use from its maintainers.
+Keep the source figures labelled author-reported until there is a reproducible
+run with the environment and differences recorded.
 
 ## 3.4 Candidate contribution
 
@@ -932,8 +953,28 @@ experimental and unaudited. Its source terms also prevent treating public
 availability as permission to reuse code. These limitations must remain visible
 in any comparison.
 
+Ironwood [IRONWOOD] illustrates a different failure model. After the Orchard
+circuit flaw, Zcash used public net pool outflows and restrictions on the old
+pool to limit circulating value. T305 evaluates the cost and validity of the
+private transaction relation under its stated assumptions. Fault containment
+after a soundness failure, including any disclosure of migration amounts or
+timing, is assessed separately under specification R4.11 and T504.
+
 # References
 
+- **[ETH-HASHMULTI]** Drake, Khovratovich, Kudinov and Wagner,
+  [Hash-Based Multi-Signatures for Post-Quantum Ethereum](https://eprint.iacr.org/2025/055),
+  IACR Communications in Cryptology, 2025.
+- **[LEANSIG]** Drake, Khovratovich, Kudinov and Wagner,
+  [Technical Note: LeanSig for Post-Quantum Ethereum](https://eprint.iacr.org/2025/1332),
+  2025.
+- **[LEANVM]** lean Ethereum contributors,
+  [leanVM aggregation benchmarks](https://github.com/leanEthereum/leanVM/blob/ce9e30424a0b2911817d3233c0ac7b3e513d91f5/README.md#benchmarks),
+  consulted 2026-11-28.
+- **[IRONWOOD]** Wilcox, McGee and Hornby,
+  [Ironwood: Verifying the Soundness of Zcash's Circulating Supply](https://forum.zcashcommunity.com/t/ironwood-verifying-the-soundness-of-zcash-s-circulating-supply/56044),
+  2026. The deployed rules and privacy trade-offs are specified in
+  [ZIP 2006](https://zips.z.cash/zip-2006) and [ZIP 318](https://zips.z.cash/zip-0318).
 - **[SOPHOMR]** Lee and Yeo, [SophOMR: Improved Oblivious Message Retrieval
   from SIMD-Aware Homomorphic Compression](https://eprint.iacr.org/2024/1814),
   ePrint 2024/1814, USENIX Security 2026; consulted 2026-11-08.
@@ -1026,6 +1067,12 @@ in any comparison.
   [PHANTOM and GHOSTDAG](https://eprint.iacr.org/2018/104.pdf), 2018.
 
 # Appendix A — Revision record
+
+## Unreleased — 2026-11-28
+
+Added leanSig and leanVM to the prior-art comparison, documented the boundary
+between T305 and the Ironwood supply-integrity case, and clarified the evidence
+needed to reproduce TzEL's benchmark.
 
 ## Unreleased — 2026-11-18
 
